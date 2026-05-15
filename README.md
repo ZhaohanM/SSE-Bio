@@ -19,7 +19,7 @@ SSE-Bio is built around four components:
 | --- | --- |
 | `Manager` | Maintains the structured state summary as short-term memory, reuses template memory as long-term memory, and converts the current state into a query-specific plan |
 | `Proxy` | Explicitly controls retrieval by deciding whether knowledge triplets and/or prior templates should be retrieved at the current step |
-| `Execution (Dev)` | Executes the current plan with the retrieved evidence and templates, and produces the current reasoning trajectory and answer candidate |
+| `Execution (Dev)` | Executes the current plan with the retrieved evidence, and produces the current reasoning trajectory and answer candidate |
 | `Critic` | Assesses whether the trajectory and answer are coherent and sufficiently supported, and returns structured feedback for refinement |
 
 ### Core Commitments
