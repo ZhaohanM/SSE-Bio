@@ -1,0 +1,105 @@
+# SSE-Bio Configuration
+#
+# This example shows the intended role routing for the main paper setting.
+# If Gemini / Claude keys are unavailable, use config.opensource.toml instead.
+
+# =========================
+# Model Registry
+# =========================
+
+[models.gemini_pro]
+type = "openai_compatible"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+api_key_env = "GEMINI_API_KEY"
+model_name = "gemini-2.5-pro"
+timeout = 180
+
+[models.claude_sonnet]
+type = "openai_compatible"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+model_name = "anthropic/claude-sonnet-4.5"
+timeout = 180
+
+[models.qwen_proxy]
+type = "huggingface_causal_lm"
+model_name_or_path = "Qwen/Qwen2.5-7B-Instruct"
+tokenizer_name_or_path = "Qwen/Qwen2.5-7B-Instruct"
+device_map = "auto"
+torch_dtype = "bfloat16"
+trust_remote_code = true
+max_new_tokens = 384
+
+[models.qwen_proxy_72b]
+type = "huggingface_causal_lm"
+model_name_or_path = "Qwen/Qwen2.5-72B-Instruct"
+tokenizer_name_or_path = "Qwen/Qwen2.5-72B-Instruct"
+device_map = "auto"
+torch_dtype = "bfloat16"
+trust_remote_code = true
+max_new_tokens = 384
+
+[models.llama_proxy]
+type = "huggingface_causal_lm"
+model_name_or_path = "meta-llama/Llama-3.1-8B-Instruct"
+tokenizer_name_or_path = "meta-llama/Llama-3.1-8B-Instruct"
+device_map = "auto"
+torch_dtype = "bfloat16"
+trust_remote_code = true
+max_new_tokens = 384
+
+[models.llama_proxy_70b]
+type = "huggingface_causal_lm"
+model_name_or_path = "meta-llama/Llama-3.1-70B-Instruct"
+tokenizer_name_or_path = "meta-llama/Llama-3.1-70B-Instruct"
+device_map = "auto"
+torch_dtype = "bfloat16"
+trust_remote_code = true
+max_new_tokens = 384
+
+# =========================
+# Role Routing
+# =========================
+
+[roles]
+manager = "gemini_pro"
+execution = "claude_sonnet"
+critic = "gemini_pro"
+proxy = "qwen_proxy_72b"
+
+# =========================
+# Retrieval
+# =========================
+
+[retrieval]
+backend = "bica_dense"
+encoder_name_or_path = ""
+tokenizer_name_or_path = ""
+triplet_embedding_path = ""
+device = "auto"
+trust_remote_code = false
+max_length = 256
+batch_size = 64
+fallback_to_lexical = true
+
+# =========================
+# Runtime
+# =========================
+
+[runtime]
+max_replanning_steps = 5
+workspace_dir = "workspace"
+structure_store_path = "workspace/sse_bio_structure_memory.jsonl"
+default_top_k = 5
+template_top_k = 1
+template_edit_threshold = 0.75
+bootstrap_default_templates = false
+skill_dirs = ["skills", "~/.openclaw/skills"]
+
+[evaluation]
+success_threshold = 8.0
+answer_match_threshold = 0.85
+
+[logging]
+log_level = "INFO"
+log_file = "sse_bio.log"

@@ -1,0 +1,59 @@
+# SSE-Bio open-source runtime configuration
+#
+# This file is intended for environments where proprietary endpoints are not
+# available. All roles are routed to Qwen 7B backbones so the
+# full SSE-Bio control loop can be executed end-to-end with a
+# non-trivial open-source setup.
+
+[models.qwen_agent_7b]
+type = "huggingface_causal_lm"
+model_name_or_path = "Qwen/Qwen2.5-7B-Instruct"
+tokenizer_name_or_path = "Qwen/Qwen2.5-7B-Instruct"
+device_map = "auto"
+torch_dtype = "auto"
+trust_remote_code = true
+max_new_tokens = 384
+
+[models.qwen_proxy_7b]
+type = "huggingface_causal_lm"
+model_name_or_path = "Qwen/Qwen2.5-7B-Instruct"
+tokenizer_name_or_path = "Qwen/Qwen2.5-7B-Instruct"
+device_map = "auto"
+torch_dtype = "auto"
+trust_remote_code = true
+max_new_tokens = 256
+
+[roles]
+manager = "qwen_agent_7b"
+execution = "qwen_agent_7b"
+critic = "qwen_agent_7b"
+proxy = "qwen_proxy_7b"
+
+[retrieval]
+backend = "bica_dense"
+encoder_name_or_path = ""
+tokenizer_name_or_path = ""
+triplet_embedding_path = ""
+device = "auto"
+trust_remote_code = false
+max_length = 256
+batch_size = 64
+fallback_to_lexical = true
+
+[runtime]
+max_replanning_steps = 5
+workspace_dir = "workspace"
+structure_store_path = "workspace/sse_bio_structure_memory.jsonl"
+default_top_k = 5
+template_top_k = 1
+template_edit_threshold = 0.75
+bootstrap_default_templates = false
+skill_dirs = ["skills", "~/.openclaw/skills"]
+
+[evaluation]
+success_threshold = 8.0
+answer_match_threshold = 0.85
+
+[logging]
+log_level = "INFO"
+log_file = "sse_bio.log"
