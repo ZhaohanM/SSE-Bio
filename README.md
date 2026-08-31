@@ -1,15 +1,31 @@
-# SSE-Bio
+<div align="center">
 
-> 🧠 Structured self-evolving biomedical multi-hop reasoning with adaptive retrieval
+# 🧬 SSE-Bio
+
+**A Structured Self-Evolving Agent with Agentic Retrieval Policy for Multi-Hop Biomedical Reasoning**
+
+[![arXiv](https://img.shields.io/badge/arXiv-2608.22132-b31b1b.svg)](https://arxiv.org/abs/2608.22132)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+</div>
+
+## 📰 News
+
+- **[2026-08]** 🎉 SSE-Bio is accepted to **EMNLP 2026**!
+
+## 📖 Overview
 
 SSE-Bio is an agent framework for biomedical multi-hop question answering. It is designed for settings where a model must resolve intermediate entities, retrieve supporting evidence only when needed, and refine its reasoning process without drifting into unconstrained prompt rewriting.
+
+Instead of globally rewriting agent instructions, SSE-Bio maintains a structured state, selectively retrieves knowledge triplets and prior templates through a trainable proxy policy, and improves its reasoning memory through fine-grained template editing.
 
 ## ✨ Highlights
 
 - **Structured self-evolution** rather than free-form workflow rewriting
-- **Adaptive retrieval** over knowledge triplets and prior templates
-- **Proxy-only training** with `SFT -> GRPO`
+- **Adaptive retrieval** over knowledge triplets and prior templates via a trainable proxy policy
+- **Proxy-only training** with `SFT -> GRPO` over decision-contrastive trajectory groups
 - **Biomedical multi-hop QA** support for `BioHopR`, `MedHop`, and `HLE: Biomedicine`
+- **Strong results**: consistently outperforms existing baselines on all three benchmarks, with a **+6.56** absolute improvement over the strongest self-evolving baseline on BioHopR
 
 ## 🧩 Method at a Glance
 
@@ -28,7 +44,7 @@ SSE-Bio is built around four components:
 2. **Knowledge triplets** ground each step in biomedical evidence.
 3. **Prior templates** store reusable reasoning guidance rather than factual shortcuts.
 
-## 🔄 Inference Flow
+## 🔄 SSE-Bio Framework
 
 <p align="center">
   <img src="sse_bio/assets/SEE-Bio.png" alt="SSE-Bio framework" width="100%">
@@ -150,4 +166,15 @@ python run_proxy_grpo.py train data/proxy_grpo.jsonl \
 
 ## 📎 Citation
 
-If you use SSE-Bio in academic work, please cite the corresponding paper.
+If you find SSE-Bio useful in your research, please give this repository a ⭐ and cite our paper:
+
+```bibtex
+@article{meng2026sse,
+  title={SSE-Bio: A Structured Self-Evolving Agent with Agentic Retrieval Policy for Multi-Hop Biomedical Reasoning},
+  author={Meng, Zhaohan and Meng, Zaiqiao and Liu, Siwei and Xu, Hao and Yuan, Ke and Ounis, Iadh},
+  journal={arXiv preprint arXiv:2608.22132},
+  year={2026}
+}
+```
+
+*The BibTeX will be updated to the EMNLP 2026 version once the proceedings are published.*
